@@ -6,6 +6,6 @@ Please refer to `challenges.md` for your hackathon challenge details and `Fronte
 
 - **Host:** `hackathon.cvuouqwaej9d.ap-south-1.rds.amazonaws.com`
 - **Port:** `3306`
-- **Database:** `team7`
-- **Username:** `team7`
-- **Password:** `GvZYGmnR9bwG#7Qzkb`
+- **Database:** `team-7`
+- **Username:** `team-7`
+- **Password:** `x1#L6zX9cC3v`
