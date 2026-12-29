@@ -1,21 +1,33 @@
-import { Code2 } from 'lucide-react';
+import { BrowserRouter, Link, Route, Routes } from 'react-router-dom';
+import LandingPage from './pages/LandingPage.jsx';
+import EditorPage from './pages/EditorPage.jsx';
+
+function NotFoundFallback() {
+  return (
+    <main className="min-vh-100 d-flex align-items-center justify-content-center p-4">
+      <div className="text-center">
+        <h1 className="h3 mb-2">Page not found</h1>
+        <p className="text-secondary mb-3">
+          The page you requested does not exist.
+        </p>
+        <Link to="/" className="btn btn-primary btn-cm-sm">
+          Go Home
+        </Link>
+      </div>
+    </main>
+  );
+}
 
 function App() {
   return (
-    <main className="min-vh-100 d-flex align-items-center justify-content-center bg-light p-4">
-      <div className="card shadow-sm border-0 p-4 text-center" style={{ maxWidth: '520px' }}>
-        <div className="d-flex align-items-center justify-content-center gap-2 mb-3 text-primary">
-          <Code2 size={28} strokeWidth={2} />
-          <h1 className="h4 mb-0 fw-bold">CodeMentor</h1>
-        </div>
-        <p className="text-secondary mb-2">
-          Frontend environment initialized (React + Vite + Bootstrap 5).
-        </p>
-        <p className="small text-muted mb-0">
-          Phase 1 setup confirmation — Team 7
-        </p>
-      </div>
-    </main>
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<LandingPage />} />
+        <Route path="/editor" element={<EditorPage />} />
+        <Route path="/editor/:id" element={<EditorPage />} />
+        <Route path="*" element={<NotFoundFallback />} />
+      </Routes>
+    </BrowserRouter>
   );
 }
 

@@ -1,3 +1,5 @@
 from django.contrib import admin
+from .models import DebugSession, PracticeQuestion
 
-# Register your models here.
+admin.site.register(DebugSession)
+admin.site.register(PracticeQuestion)
